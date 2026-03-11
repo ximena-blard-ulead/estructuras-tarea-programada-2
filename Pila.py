@@ -1,3 +1,13 @@
+#Investigué si debía crearlo o no pero no encontré nada
+#Solo encontré lo siguiente:
+#Las excepciones asociadas a la Pila son:
+    # OverflowError: cuando un cálculo númerico excede el límite
+    # RecursionError: cuando una pila de llamadas se llena por demasiada recursión
+# Ninguna de las dos corresponde a una pila de estructura de datos
+# y por eso cree el error
+class StackOverflowError(Exception):
+    pass
+
 class Pila:
 
     def __init__(self, capacity):
@@ -5,8 +15,9 @@ class Pila:
         self.__items = []
 
     def push(self, item):
-        if not self.is_full():
-            self.__items.append(item)
+        if self.is_full():
+            raise StackOverflowError("La pila está llena")
+        self.__items.append(item)
 
     def is_full(self):
         return len(self.__items) >= self.__capacity
