@@ -4,23 +4,17 @@ class ColaPrioridad:
         self.__items = []
 
     def is_empty(self):
-        return len(self.__items)== 0
+        return len(self.__items) == 0
 
-    def enqueue(self, item):
-        if self.is_empty():
-            self.__items.append(item)
-            return
-        
-        inserted = False
-
-        for i in range(len(self.__items)):
-            if item.prioridad(self.__items[i]):
-                self.__items.insert(i, item)
-                inserted = True
-                break
-
-        if not inserted:
-            self.__items.append(item)
+    def enqueue(self, persona):
+        if persona.get_edad() >= 65:
+            index = 0
+            while index < len(self.__items) and self.__items[index].get_edad() >= 65:
+                index += 1
+            self.__items.insert(index, persona)
+        else:
+            # personas menores van al final
+            self.__items.append(persona)
 
     def dequeue(self):
         if not self.is_empty():
