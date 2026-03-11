@@ -11,6 +11,6 @@ mi_cola.enqueue("11")
 mi_cola.enqueue({})
 mi_cola.print_it()
 
-sacado = mi_cola.dequeu()
+sacado = mi_cola.dequeue()
 mi_cola.print_it()
 print(f"{sacado}")

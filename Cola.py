@@ -5,7 +5,7 @@ class Cola:
 
     def __init__(self, capacity):
         self.__capacity = capacity
-        self.__items = [] * capacity
+        self.__items = [None] * capacity
         self.__head = 0
         self.__top = -1
         self.__size = 0
